@@ -40,7 +40,7 @@ public class ChatTweakerClient implements ClientModInitializer {
             if (sender == null) return;
             MinecraftClient client = MinecraftClient.getInstance();
             if (client.player == null) return;
-            GameProfile myProfile = client.getSession().getProfile();
+            GameProfile myProfile = client.getGameProfile();
             if (sender.getId().equals(myProfile.getId()))return;
             String chatText = message.getString();
             if (chatText.contains("@" + myProfile.getName()) || chatText.contains("@all")) {
