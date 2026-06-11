@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "net.ochibo.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ChatHudMentionMixin",
+    "ChatHudMixin",
+    "ChatInputSuggestorMixin",
+    "ChatScreenDeleteKeyMixin",
+    "mixinterface.ChatHudAccessor",
+    "mixinterface.ChatScreenAccessor",
+    "mixinterface.TextFieldWidgetAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+	}
+}
