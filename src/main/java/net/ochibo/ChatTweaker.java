@@ -40,9 +40,5 @@ public class ChatTweaker implements ModInitializer {
                     });
                 }
         );
-
-        ServerMessageEvents.CHAT_MESSAGE.register((signedMessage,serverPlayer,parameters) -> {
-
-        });
     }
 }

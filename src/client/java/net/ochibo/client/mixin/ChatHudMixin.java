@@ -44,6 +44,18 @@ public abstract class ChatHudMixin implements ChatHudMixinExtension {
     @Shadow @Final
     private MinecraftClient client;
 
+    @Unique
+    private final Set<Integer> myMessageTicks = new HashSet<>();
+
+    @Inject(method = "addMessage(Lnet/minecraft/text/Text;Lnet/minecraft/network/message/MessageSignatureData;Lnet/minecraft/client/gui/hud/MessageIndicator;)V", at = @At("TAIL"))
+    private void onAddMessage(Text message, MessageSignatureData signature, MessageIndicator indicator, CallbackInfo ci) {
+        if (client.player == null) return;
+        if (message.getString().contains("<" + client.player.getName().getString() + ">")) {
+            int tick = messages.get(0).creationTick();
+            myMessageTicks.add(tick);
+        }
+    }
+
     @Inject(method = "render", at = @At("HEAD"))
     private void onRenderStart(DrawContext context, int currentTick, int mouseX, int mouseY, CallbackInfo ci) {
         if (((ChatHudAccessor) this).invokeIsChatHidden() || !((ChatHudAccessor) this).invokeIsChatFocused()) {
@@ -115,6 +127,7 @@ public abstract class ChatHudMixin implements ChatHudMixinExtension {
             }
         }
         if (targetLine == null) return;
+        if (!myMessageTicks.contains(targetLine.creationTick())) return;
 
         int creationTick = targetLine.creationTick();
         String msgContent = targetLine.content().getString();

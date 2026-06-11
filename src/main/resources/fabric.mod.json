@@ -1,17 +1,16 @@
 {
 	"schemaVersion": 1,
-	"id": "extrachat",
+	"id": "chattweaker",
 	"version": "${version}",
-	"name": "ExtraChat",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "ChatTweaker",
+	"description": "Adds player mentions and message deletion to Minecraft multiplayer chat.",
 	"authors": [
 		"Ochibo"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/OchiboMC/ChatTweaker"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT",
 	"icon": "assets/chattweaker/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -23,7 +22,6 @@
 		]
 	},
 	"mixins": [
-		"chattweaker.mixins.json",
 		{
 			"config": "chattweaker.client.mixins.json",
 			"environment": "client"

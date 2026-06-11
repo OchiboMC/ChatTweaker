@@ -6,11 +6,16 @@ import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.hud.ChatHud;
+import net.minecraft.client.gui.hud.ChatHudLine;
 import net.minecraft.network.message.MessageSignatureData;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.ochibo.client.interfaces.ChatHudMixinExtension;
+import net.ochibo.client.mixin.mixinterface.ChatHudAccessor;
 import net.ochibo.custom.ModPackets;
+
+import java.util.List;
 
 public class ChatTweakerClient implements ClientModInitializer {
     @Override
@@ -31,16 +36,12 @@ public class ChatTweakerClient implements ClientModInitializer {
                 }
         );
 
-        ClientSendMessageEvents.CHAT.register(chat -> {
-
-        });
-
         ClientReceiveMessageEvents.CHAT.register((message, signedMessage, sender, params, receptionTimestamp) -> {
             if (sender == null) return;
             MinecraftClient client = MinecraftClient.getInstance();
             if (client.player == null) return;
             GameProfile myProfile = client.getSession().getProfile();
-            if (sender.getId().equals(myProfile.getId())) return;
+            if (sender.getId().equals(myProfile.getId()))return;
             String chatText = message.getString();
             if (chatText.contains("@" + myProfile.getName()) || chatText.contains("@all")) {
                 client.player.playSound(SoundEvents.ENTITY_ARROW_HIT_PLAYER, 1, 1.5f);
