@@ -1,20 +1,22 @@
 {
   "required": true,
   "package": "net.ochibo.client.mixin",
-  "compatibilityLevel": "JAVA_17",
+  "compatibilityLevel": "JAVA_21",
   "client": [
-    "ChatHudMentionMixin",
-    "ChatHudMixin",
+    "ChatComponentMentionMixin",
+    "ChatComponentMixin",
     "ChatInputSuggestorMixin",
     "ChatScreenDeleteKeyMixin",
-    "mixinterface.ChatHudAccessor",
-    "mixinterface.ChatScreenAccessor",
-    "mixinterface.TextFieldWidgetAccessor"
+    "mixinterface.ChatComponentAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-	}
+  },
+  "mixins": [
+    "ChatComponentRenderMixin",
+    "ChatScreenSelectMixin"
+  ]
 }
